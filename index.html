@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Question -->
+<div class="question-container container">
+  <img src="reply.gif" class="local-gif" alt="gif">
+  <h2 class="question">Do you love me?</h2>
+
+  <div class="button-container">
+    <button class="yes-btn btn js-yes-btn">Yes</button>
+    <button class="no-btn btn js-no-btn">No</button>
+  </div>
+</div>
+
+<!-- Result -->
+<div class="result-container container">
+  <img src="love.gif" class="gif-result" alt="gif">
+  <h2>I knew it 😍</h2>
+</div>
+
+<!-- Heart Loader -->
+<div class="cssload-main">
+  <div class="cssload-heart">
+    <span class="cssload-heartL"></span>
+    <span class="cssload-heartR"></span>
+    <span class="cssload-square"></span>
+  </div>
+  <div class="cssload-shadow"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>  
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Containers */
+.container {
+  text-align: center;
+  background: #1c1c1c;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.result-container {
+  display: none;
+}
+
+/* Buttons */
+.button-container {
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.yes-btn {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no-btn {
+  background: gray;
+}
+
+/* GIF */
+.local-gif,
+.gif-result {
+  width: 150px;
+}
+
+/* Heart Loader */
+.cssload-main {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cssload-heart {
+  position: relative;
+  width: 50px;
+  height: 50px;
+}
+
+.cssload-heartL,
+.cssload-heartR {
+  position: absolute;
+  width: 25px;
+  height: 40px;
+  background: red;
+  border-radius: 25px 25px 0 0;
+}
+
+.cssload-heartL {
+  left: 0;
+  transform: rotate(-45deg);
+}
+
+.cssload-heartR {
+  right: 0;
+  transform: rotate(45deg);
+}
+
+.cssload-square {
+  width: 25px;
+  height: 25px;
+  background: red;
+  position: absolute;
+  bottom: 0;
+  left: 12.5px;
+  transform: rotate(45deg);
+}
+
+.cssload-shadow {
+  width: 50px;
+  height: 10px;
+  background: rgba(0,0,0,0.5);
+  margin-top: 10px;
+  border-radius: 50%;
+}
+
+const yesBtn = document.querySelector(".js-yes-btn");
+const noBtn = document.querySelector(".js-no-btn");
+const questionContainer = document.querySelector(".question-container");
+const resultContainer = document.querySelector(".result-container");
+
+// Yes clicked
+yesBtn.addEventListener("click", () => {
+  questionContainer.style.display = "none";
+  resultContainer.style.display = "block";
+});
+
+// No button moves away
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+});
